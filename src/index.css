@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Theme tokens (dark + light) */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg0: 2 6 23;        /* slate-950 */
+  --bg1: 15 23 42;      /* slate-900 */
+  --txt: 255 255 255;
+  --muted: 255 255 255 / .72;
+  --glass: 255 255 255 / .10;
+  --glass2: 255 255 255 / .14;
+  --border: 255 255 255 / .16;
+  --border-light: 255 255 255 / .16;
+  --glowA: 255 153 102;
+  --glowB: 139 92 246;
+  --glowC: 56 189 248;
+}
+
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg0: 248 250 252;   /* slate-50 */
+  --bg1: 226 232 240;   /* slate-200 */
+  --txt: 15 23 42;      /* slate-900 */
+  --muted: 15 23 42 / .70;
+  --glass: 255 255 255 / .55;
+  --glass2: 255 255 255 / .70;
+  --border: 15 23 42 / .10;
+  --border-light: 15 23 42 / .10;
+  --glowA: 255 140 0;
+  --glowB: 99 102 241;
+  --glowC: 14 165 233;
+}
+
+@layer base{
+  html{ scroll-behavior:smooth; }
+  body{
+    min-height:100vh;
+    background: rgb(var(--bg0));
+    color: rgb(var(--txt));
+  }
+}
+
+/* 3D dreamy background */
+.bg-3d {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background:
+    radial-gradient(circle at 20% 18%, rgb(var(--glowA) / .25), transparent 40%),
+    radial-gradient(circle at 78% 26%, rgb(var(--glowC) / .22), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgb(var(--glowB) / .20), transparent 46%),
+    linear-gradient(to bottom, rgb(var(--bg1)), rgb(var(--bg0)));
+}
+.bg-3d::before{
+  content:"";
+  position:absolute; inset:-80px;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,.14), transparent 45%),
+    radial-gradient(circle at 70% 70%, rgba(255,160,120,.16), transparent 55%);
+  filter: blur(30px);
+  opacity: .9;
+}
+.bg-3d::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .25;
+  pointer-events: none;
+}
+
+@layer components{
+  .glass{
+    @apply backdrop-blur-2xl shadow-xl;
+    background: rgb(var(--glass));
+    border: 1px solid rgb(var(--border));
+  }
+
+  .glass-strong{
+    @apply backdrop-blur-2xl shadow-2xl;
+    background: rgb(var(--glass2));
+    border: 1px solid rgb(var(--border));
+  }
+
+  .chip{
+    @apply rounded-full px-3 py-1 text-xs font-medium;
+    background: rgb(var(--glass));
+    border: 1px solid rgb(var(--border));
+  }
+  .border-light{
+    border: 0.5px solid rgb(var(--border-light));
+  }
+
+  .btn-primary{
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-[0.98];
+    background: rgb(var(--txt));
+    color: rgb(var(--bg0));
+  }
+
+  .btn-ghost{
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-[0.98];
+    background: rgb(var(--glass));
+    border: 1px solid rgb(var(--border));
+    color: rgb(var(--txt));
+  }
+
+  .container-x{
+    @apply max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+}
+/* ================================
+   Animations & interactions
+   - reveal on scroll
+   - hover border lines
+   - liquid scroll-to-top
+================================ */
+@layer utilities {
+  /* Scroll reveal */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+    transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+    will-change: opacity, transform, filter;
+  }
+  .reveal.is-visible{
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Card hover micro-interactions (UI same, feel better) */
+  .card-float{
+    transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease;
+  }
+  .card-float:hover{
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  /* Top+Bottom animated glow lines on hover */
+  .hover-lines{
+    position: relative;
+    overflow: hidden;
+  }
+  .hover-lines::before,
+  .hover-lines::after{
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    transition: width .5s ease;
+    filter: drop-shadow(0 0 8px rgb(var(--glowC)));
+    background: rgb(var(--glowC));
+    opacity: .9;
+  }
+  .hover-lines::before{ top: 0; left: 0; }
+  .hover-lines::after{ bottom: 0; right: 0; }
+  .hover-lines:hover::before,
+  .hover-lines:hover::after{ width: 100%; }
+
+  /* Liquid fill (for scroll-to-top) */
+  .liquid-wrap{
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-wave{
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    top: 0;
+    background: rgba(20,165,233,.35); /* uses glowC feel */
+    border-radius: 40%;
+    transform: translateY(0);
+    animation: waveMove 3.2s linear infinite;
+    mix-blend-mode: screen;
+  }
+  .liquid-wave.wave2{
+    opacity: .55;
+    animation-duration: 4.8s;
+    animation-direction: reverse;
+  }
+  @keyframes waveMove{
+    0%{ transform: translateX(0) rotate(0deg); }
+    100%{ transform: translateX(-30%) rotate(360deg); }
+  }
+}
