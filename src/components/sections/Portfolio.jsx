@@ -2,6 +2,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBriefcase } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { useEffect, useRef, useState } from "react";
+import boxelImg from "../../assets/boxel.jpg"
+import ecommercelImg from "../../assets/ecommerce.png"
 
 const projects = [
   {
@@ -9,7 +11,7 @@ const projects = [
     category: "business website",
     views: "63",
     title: "High-converting Website Boxel Technology",
-    image: "/rydgdgd.jpg",
+    image: boxelImg,
     desc: "Built a modern, responsive business website showcasing clean layout, professional design, and frontend development skills.",
   },
   {
@@ -17,7 +19,7 @@ const projects = [
     category: "Ecommerce website",
     views: "0",
     title: "Ecommerce website",
-    image: "/ecommerce website.png",
+    image: ecommercelImg,
     desc: "Comming Soon",
   },
 ];

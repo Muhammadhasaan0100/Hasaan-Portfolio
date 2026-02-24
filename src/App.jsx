@@ -1,4 +1,3 @@
-import "./App.css";
 import Layout from "./components/Layout";
 import Home from "./components/sections/Home";
 import Skills from "./components/sections/Skills";
